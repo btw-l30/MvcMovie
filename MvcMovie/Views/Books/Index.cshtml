@@ -1,0 +1,64 @@
+@model IEnumerable<MvcMovie.Models.Book>
+@{
+    ViewData["Title"] = "Biblioteca";
+}
+<h2>Biblioteca</h2>
+
+<p><a class="btn btn-primary" asp-action="Create">Agregar libro</a></p>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Portada</th>
+        <th>@Html.DisplayNameFor(m => m.First().Nombre)</th>
+        <th>@Html.DisplayNameFor(m => m.First().Autor)</th>
+        <th>@Html.DisplayNameFor(m => m.First().Lanzamiento)</th>
+        <th>Estado</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrWhiteSpace(item.Portada))
+                {
+                    <img src="@item.Portada" alt="portada" style="height:60px;object-fit:cover;border-radius:.25rem;" />
+                }
+            </td>
+            <td>@item.Nombre</td>
+            <td>@item.Autor</td>
+            <td>@item.Lanzamiento.ToString("yyyy-MM-dd")</td>
+            <td>
+                @if (item.Prestado)
+                {
+                    <span class="badge bg-danger">Prestado</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Disponible</span>
+                }
+            </td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@item.Id">Detalles</a>
+                <a class="btn btn-sm btn-outline-info" asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+
+                @if (item.Prestado)
+                {
+                    <form asp-action="Devolver" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-warning" type="submit">Devolver</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-action="Prestar" asp-route-id="@item.Id" method="post" class="d-inline">
+                        <button class="btn btn-sm btn-primary" type="submit">Prestar</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

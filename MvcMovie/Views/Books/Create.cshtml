@@ -1,0 +1,38 @@
+@model MvcMovie.Models.Book
+@{
+    ViewData["Title"] = "Agregar libro";
+}
+<h2>Agregar libro</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Autor" class="form-label"></label>
+        <input asp-for="Autor" class="form-control" />
+        <span asp-validation-for="Autor" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Lanzamiento" class="form-label"></label>
+        <input asp-for="Lanzamiento" class="form-control" />
+        <span asp-validation-for="Lanzamiento" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Portada (URL opcional)</label>
+        <input asp-for="Portada" class="form-control" placeholder="https://ejemplo.com/imagen.jpg" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Subir imagen (alternativa a URL)</label>
+        <input type="file" name="portadaArchivo" class="form-control" />
+    </div>
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
